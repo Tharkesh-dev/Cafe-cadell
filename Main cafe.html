@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Cadell </title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg-color:#F9F7F2;
+--text-color:#2C2C2C;
+--accent-color:#8C7B75;
+--white:#FFFFFF;
+
+--font-heading:'Cormorant Garamond',serif;
+--font-body:'Montserrat',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background:var(--bg-color);
+color:var(--text-color);
+font-family:var(--font-body);
+line-height:1.6;
+overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit;transition:.3s}
+ul{list-style:none}
+img{max-width:100%;display:block;object-fit:cover}
+
+/* Navigator */
+
+header{
+padding:1.5rem 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(249,247,242,0.95);
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.logo{
+font-family:var(--font-heading);
+font-size:2rem;
+font-weight:700;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+nav ul{display:flex;gap:2.5rem}
+
+nav a{
+font-size:.85rem;
+text-transform:uppercase;
+letter-spacing:1px;
+position:relative;
+cursor:pointer;
+}14:04 09-03-2026
+
+nav a:hover,
+nav a.active{color:var(--accent-color)}
+
+nav a::after{
+content:'';
+position:absolute;
+width:0;
+height:1px;
+bottom:-5px;
+left:0;
+background:var(--text-color);
+transition:width .3s;
+}
+
+nav a:hover::after,
+nav a.active::after{width:100%}
+
+/* PAGE */
+
+.page-section{
+display:none;
+animation:fadeIn .8s ease;
+min-height:80vh;
+}
+
+.page-section.active{display:block}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),
+url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1951&q=80');
+background-size:cover;
+background-position:center;
+color:var(--white);
+}
+
+.hero-content h1{
+font-family:var(--font-heading);
+font-size:5rem;
+margin-bottom:1rem;
+line-height:1;
+}
+
+.hero-content p{
+font-size:1.2rem;
+margin-bottom:2rem;
+font-weight:300;
+}
+
+.btn{
+padding:1rem 2.5rem;
+border:1px solid var(--white);
+color:var(--white);
+text-transform:uppercase;
+letter-spacing:2px;
+font-size:.8rem;
+cursor:pointer;
+background:transparent;
+}
+
+.btn:hover{
+background:var(--white);
+color:var(--text-color);
+}
+
+.intro{
+padding:5rem 10%;
+text-align:center;
+}
+
+.intro h2{
+font-family:var(--font-heading);
+font-size:3rem;
+margin-bottom:1.5rem;
+color:var(--accent-color);
+}
+
+/* MENU */
+
+.menu-header{
+text-align:center;
+padding:4rem 1rem 2rem;
+}
+
+.menu-header h1{
+font-family:var(--font-heading);
+font-size:4rem;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:2rem;
+padding:2rem 10%;
+}
+
+.menu-item{
+background:var(--white);
+padding:2rem;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.03);
+transition:transform .3s;
+}
+
+.menu-item:hover{transform:translateY(-5px)}
+
+.menu-item img{
+width:100%;
+height:250px;
+margin-bottom:1.5rem;
+}
+
+.menu-item h3{
+font-family:var(--font-heading);
+font-size:1.5rem;
+}
+
+.price{
+color:var(--accent-color);
+font-weight:600;
+display:block;
+margin-bottom:1rem;
+}
+
+/* ABOUT */
+
+.about-container{
+display:flex;
+flex-wrap:wrap;
+padding:4rem 10%;
+align-items:center;
+gap:4rem;
+}
+
+.about-text,
+.about-image{flex:1;min-width:300px}
+
+.about-text h2{
+font-family:var(--font-heading);
+font-size:3rem;
+margin-bottom:1.5rem;
+}
+
+.about-text p{margin-bottom:1.5rem;color:#555}
+
+/* CONTACT */
+
+.contact-wrapper{
+display:flex;
+flex-wrap:wrap;
+padding:4rem 10%;
+gap:4rem;
+}
+
+.contact-info,
+.contact-form{flex:1;min-width:300px}
+
+.contact-info h2{
+font-family:var(--font-heading);
+font-size:2.5rem;
+margin-bottom:2rem;
+}
+
+.info-item{margin-bottom:1.5rem}
+
+.form-group{margin-bottom:1.5rem}
+
+input,textarea{
+width:100%;
+padding:1rem;
+border:1px solid #ddd;
+background:var(--white);
+font-family:var(--font-body);
+}
+
+.submit-btn{
+background:var(--text-color);
+color:white;
+border:none;
+padding:1rem 2rem;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+background:var(--text-color);
+color:white;
+text-align:center;
+padding:3rem 0;
+margin-top:4rem;
+}
+
+footer p{font-size:.8rem;opacity:.7}
+
+@media(max-width:768px){
+
+.hero-content h1{font-size:3rem}
+
+nav ul{display:none}
+
+.about-container,
+.contact-wrapper{flex-direction:column}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Cafe Cadell</div>
+
+<nav>
+<ul>
+
+<li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+<li><a onclick="showPage('menu')" id="nav-menu">Menu</a></li>
+<li><a onclick="showPage('about')" id="nav-about">About</a></li>
+<li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+
+</ul>
+</nav>
+
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="page-section active">
+
+<div class="hero">
+<div class="hero-content">
+
+<h1>Sip. Savor. Cadell.</h1>
+<p>Artisan coffee and slow living in the heart of the city.</p>
+
+<button class="btn" onclick="showPage('menu')">View Menu</button>
+
+</div>
+</div>
+
+<div class="intro">
+
+<h2>Curated for the Senses</h2>
+
+<p>At Cafe Cadell, we believe coffee is more than a drink—it's a ritual. We source ethically, roast locally, and serve with intention.</p>
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu" class="page-section">
+
+<div class="menu-header">
+<h1>The Menu</h1>
+<p>Curated flavors for the modern palate.</p>
+</div>
+
+<div class="menu-grid">
+
+<div class="menu-item">
+<img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80">
+<h3>Signature Latte</h3>
+<span class="price">₹175</span>
+<p>Double shot espresso, steamed oat milk, vanilla bean syrup.</p>
+</div>
+
+<div class="menu-item">
+<img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80">
+<h3>Classic Cappuccino</h3>
+<span class="price">₹150</span>
+<p>Equal parts espresso, steamed milk, and milk foam.</p>
+</div>
+
+<div class="menu-item">
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80">
+<h3>Butter Croissant</h3>
+<span class="price">₹275</span>
+<p>Flaky, golden layers of buttery pastry.</p>
+</div>
+
+<div class="menu-item">
+<img src="https://images.unsplash.com/photo-1588137372308-15f75323ca8d?auto=format&fit=crop&w=800&q=80">
+<h3>Avocado Toast</h3>
+<span class="price">₹365</span>
+<p>Sourdough, smashed avocado, radish, chili flakes.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="page-section">
+
+<div class="about-container">
+
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80">
+</div>
+
+<div class="about-text">
+
+<h2>Our Story</h2>
+
+<p>Cafe Cadell began with a simple mission: to create a space where time slows down.</p>
+
+<p>We partner with local farmers to bring you the freshest pastries and beans roasted right here in the city.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="page-section">
+
+<div class="contact-wrapper">
+
+<div class="contact-info">
+
+<h2>Visit Us</h2>
+
+<div class="info-item">
+<h4>Address</h4>
+<p>Shop-8, Plot-235⁄237, Ground Floor, Shivaji Park, Bhagirathi Sadan, Swatantrya Veer Savarkar Marg, Mahim, Mumbai</p>
+</div>
+
+<div class="info-item">
+<h4>Hours</h4>
+<p>Mon – Fri: 8am – 8pm<br>Sat – Sun: 9am – 10pm</p>
+</div>
+
+<div class="info-item">
+<h4>Email</h4>
+<p>hello@cafecadell.com</p>
+</div>
+
+</div>
+
+<div class="contact-form">
+
+<h2>Send a Message</h2>
+
+<form>
+
+<div class="form-group">
+<input type="text" placeholder="Your Name" required>
+</div>
+
+<div class="form-group">
+<input type="email" placeholder="Your Email" required>
+</div>
+
+<div class="form-group">
+<textarea rows="5" placeholder="Your Message"></textarea>
+</div>
+
+<button class="submit-btn">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3 style="font-family:var(--font-heading);margin-bottom:10px;">Cafe Cadell</h3>
+<p>© 2026 Cafe Cadell. All rights reserved.</p>
+
+</footer>
+
+<script>
+
+function showPage(pageId){
+
+const pages=document.querySelectorAll(".page-section")
+pages.forEach(page=>page.classList.remove("active"))
+
+document.getElementById(pageId).classList.add("active")
+
+const links=document.querySelectorAll("nav a")
+links.forEach(link=>link.classList.remove("active"))
+
+document.getElementById("nav-"+pageId).classList.add("active")
+
+window.scrollTo({top:0,behavior:"smooth"})
+
+}
+
+</script>
+
+</body>
+</html>
